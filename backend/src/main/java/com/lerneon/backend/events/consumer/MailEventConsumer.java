@@ -10,7 +10,7 @@ import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
 
 import com.lerneon.backend.events.message.OneTimePasswordMailEvent;
-import com.lerneon.backend.services.MailService;
+import com.lerneon.backend.features.mail.MailService;
 import com.rabbitmq.client.Channel;
 
 import lombok.AllArgsConstructor;
