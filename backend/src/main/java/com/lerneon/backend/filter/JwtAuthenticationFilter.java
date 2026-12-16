@@ -16,7 +16,6 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import com.lerneon.backend.features.auth.services.JwtService;
 import com.lerneon.backend.models.properties.JwtProperties;
 import com.lerneon.backend.models.properties.RefreshTokenProperties;
-import com.lerneon.backend.utils.CookieUtil;
 
 import jakarta.annotation.Nonnull;
 import jakarta.servlet.FilterChain;
@@ -65,7 +64,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         try {
-            sipepek();
             String email = jwtService.extractEmail(header);
             UserDetails userDetails = userDetailsService.loadUserByUsername(email);
 
@@ -91,9 +89,5 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             return header.substring(7);
         }
         return null;
-    }
-
-    private void sipepek() {
-        log.info("kontol" + CookieUtil.getCookie(refreshTokenProperties.getCookieName()).toString());
     }
 }
