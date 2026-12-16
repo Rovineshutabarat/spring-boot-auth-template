@@ -10,10 +10,9 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfigurationSource;
 
-import com.lerneon.backend.features.auth.AuthEntryPoint;
-import com.lerneon.backend.features.auth.oauth2.OAuth2SuccessHandler;
+import com.lerneon.backend.features.auth.handler.OAuth2SuccessHandler;
+import com.lerneon.backend.filter.AppEntryPoint;
 import com.lerneon.backend.filter.JwtAuthenticationFilter;
-import com.lerneon.backend.filter.RateLimitFilter;
 
 import lombok.AllArgsConstructor;
 
@@ -22,24 +21,21 @@ import lombok.AllArgsConstructor;
 @EnableMethodSecurity
 public class SecurityConfiguration {
         private final JwtAuthenticationFilter jwtAuthenticationFilter;
-        private final AuthEntryPoint authEntryPoint;
+        private final AppEntryPoint appEntryPoint;
         private final CorsConfigurationSource corsConfigurationSource;
         private final OAuth2SuccessHandler oAuth2SuccessHandler;
-        private final RateLimitFilter rateLimitFilter;
 
         @Bean
         public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
                 return http.cors(cors -> cors.configurationSource(corsConfigurationSource))
                                 .csrf(AbstractHttpConfigurer::disable)
                                 .exceptionHandling(exception -> exception
-                                                .authenticationEntryPoint(authEntryPoint))
+                                                .authenticationEntryPoint(appEntryPoint))
                                 .sessionManagement(session -> session.sessionCreationPolicy(
                                                 SessionCreationPolicy.STATELESS))
                                 .authorizeHttpRequests(auth -> auth.requestMatchers("/auth/**", "/user/update-password")
                                                 .permitAll().anyRequest().authenticated())
                                 .oauth2Login(oauth2 -> oauth2.successHandler(oAuth2SuccessHandler))
-                                // .addFilterBefore(rateLimitFilter,
-                                // UsernamePasswordAuthenticationFilter.class)
                                 .addFilterBefore(jwtAuthenticationFilter,
                                                 UsernamePasswordAuthenticationFilter.class)
                                 .build();

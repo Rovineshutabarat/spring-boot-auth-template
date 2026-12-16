@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import com.lerneon.backend.features.auth.jwt.JwtService;
+import com.lerneon.backend.features.auth.services.JwtService;
 import com.lerneon.backend.models.properties.JwtProperties;
 import com.lerneon.backend.models.properties.RefreshTokenProperties;
 import com.lerneon.backend.utils.CookieUtil;

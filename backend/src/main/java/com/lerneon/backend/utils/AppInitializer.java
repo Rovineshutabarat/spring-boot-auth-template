@@ -7,12 +7,12 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
-import com.lerneon.backend.features.category.Category;
-import com.lerneon.backend.features.category.CategoryServiceImpl;
-import com.lerneon.backend.features.role.Role;
-import com.lerneon.backend.features.role.RoleRepository;
-import com.lerneon.backend.features.user.User;
-import com.lerneon.backend.features.user.UserRepository;
+import com.lerneon.backend.features.category.models.entities.Category;
+import com.lerneon.backend.features.category.services.impl.CategoryServiceImpl;
+import com.lerneon.backend.features.role.models.entities.Role;
+import com.lerneon.backend.features.role.repositories.RoleRepository;
+import com.lerneon.backend.features.user.models.entities.User;
+import com.lerneon.backend.features.user.repositories.UserRepository;
 import com.lerneon.backend.models.enums.AccountProvider;
 import com.lerneon.backend.models.exceptions.ResourceNotFoundException;
 

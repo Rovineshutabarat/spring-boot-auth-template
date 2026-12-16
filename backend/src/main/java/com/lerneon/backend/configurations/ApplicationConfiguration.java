@@ -21,7 +21,7 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
-import com.lerneon.backend.features.user.UserRepository;
+import com.lerneon.backend.features.user.repositories.UserRepository;
 import com.lerneon.backend.models.exceptions.ResourceNotFoundException;
 
 import lombok.AllArgsConstructor;
