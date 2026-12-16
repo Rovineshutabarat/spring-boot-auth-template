@@ -1,13 +1,15 @@
 package com.lerneon.backend.utils;
 
-import jakarta.servlet.http.Cookie;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
+import java.time.Duration;
+import java.util.Arrays;
+import java.util.Optional;
+
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 
-import java.util.Arrays;
-import java.util.Optional;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 public class CookieUtil {
     public static Optional<String> getCookie(String name) {
@@ -21,7 +23,7 @@ public class CookieUtil {
         return Optional.empty();
     }
 
-    public static void setCookie(HttpServletResponse response, String name, String value, Long maxAge) {
+    public static void setCookie(HttpServletResponse response, String name, String value, Duration maxAge) {
         ResponseCookie responseCookie = ResponseCookie.from(name, value)
                 .httpOnly(true)
                 .secure(false)

@@ -19,9 +19,11 @@ import com.lerneon.backend.utils.CookieUtil;
 
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 @Service
 @AllArgsConstructor
+@Slf4j
 public class RefreshTokenServiceImpl implements RefreshTokenService {
     private final RefreshTokenRepository refreshTokenRepository;
     private final JwtService jwtService;
@@ -47,6 +49,7 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
     @Transactional
     @Override
     public AuthResponse refreshToken(HttpServletResponse response) {
+        log.info("Refreshing jirr");
         Optional<String> refreshTokenCookie = CookieUtil.getCookie(refreshTokenProperties.getCookieName());
 
         if (refreshTokenCookie.isEmpty()) {
@@ -69,7 +72,7 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
                 response,
                 refreshTokenProperties.getCookieName(),
                 newRefreshToken.getToken(),
-                refreshTokenProperties.getExpiration().toMillis());
+                refreshTokenProperties.getExpiration());
 
         return AuthResponse.builder()
                 .accessToken(accessToken)

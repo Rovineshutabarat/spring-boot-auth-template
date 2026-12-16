@@ -80,7 +80,7 @@ public class OAuth2SuccessHandler implements AuthenticationSuccessHandler {
 
                 CookieUtil.setCookie(response, refreshTokenProperties.getCookieName(),
                                 refreshToken.getToken(),
-                                refreshTokenProperties.getExpiration().toMillis());
+                                refreshTokenProperties.getExpiration());
 
                 response.sendRedirect("http://localhost:3000/");
         }

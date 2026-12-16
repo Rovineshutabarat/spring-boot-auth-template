@@ -71,7 +71,9 @@ public class AuthServiceImpl implements AuthService {
             RefreshToken refreshToken = refreshTokenService.generateRefreshToken(user);
 
             CookieUtil.setCookie(response, refreshTokenProperties.getCookieName(),
-                    refreshToken.getToken(), refreshTokenProperties.getExpiration().toMillis());
+                    refreshToken.getToken(), refreshTokenProperties.getExpiration());
+
+            log.info("{}", refreshTokenProperties.getExpiration().toDays());
 
             return AuthResponse.builder()
                     .accessToken(accessToken)
